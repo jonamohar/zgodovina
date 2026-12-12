@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="sl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zgodovina – priprava na test</title>
+<meta name="claude:search" content="Interaktivne kartice in kviz za pripravo na test iz zgodovine v 3. letniku gimnazije: vzpon meščanstva in uveljavitev parlamentarizma. 30 vprašanj z odgovori v treh stopnjah podrobnosti, kviz z izbirnimi odgovori in spremljanje napredka. Podobno kot kartice za učenje.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f8f6f1;--card:#fff;--tx:#272320;--mu:#7a7068;--ac:#1f4e79;--acl:#e3edf6;--ok:#2e7d4f;--okl:#e1f2e8;--bd:#e2dccf;--er:#a8322d;--erl:#f6e2e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16191d;--card:#20252b;--tx:#eceae6;--mu:#a2a7ad;--ac:#6fa8dc;--acl:#233445;--ok:#5fc08a;--okl:#1f3328;--bd:#343b43;--er:#e0766f;--erl:#3b2523}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Georgia,'Times New Roman',serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 2px;color:var(--ac)}
+.sub{color:var(--mu);font-size:.9rem;margin:0 0 14px}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.stat{font-size:.85rem;color:var(--mu);display:flex;justify-content:space-between}
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 12px;font-size:.88rem}
+button:disabled{cursor:default}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:14px}
+.grid button{padding:5px 0;font-size:.78rem;border-radius:6px}
+.grid .k{background:var(--okl);border-color:var(--ok)}
+.grid .r{background:var(--erl);border-color:var(--er)}
+.grid .cur{outline:2px solid var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px}
+.sec{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ac);margin-bottom:6px}
+.q{font-size:1.08rem;font-weight:bold;margin:0 0 12px}
+textarea{width:100%;min-height:90px;font:inherit;font-size:.95rem;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);resize:vertical}
+.ans{margin-top:12px;padding:12px;border-radius:10px;background:var(--acl);border-left:4px solid var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{flex:1;min-width:110px;padding:10px}
+.good{background:var(--ok)!important;color:#fff!important;border-color:var(--ok)!important}
+.bad{background:var(--er)!important;color:#fff!important;border-color:var(--er)!important}
+.res{text-align:center;padding:10px}
+.res b{font-size:2rem;color:var(--ac)}
+.hide{display:none}
+</style></head><body><main>
+<h1>Zgodovina – priprava na test</h1>
+<p class="sub">3. letnik · Vzpon meščanstva in uveljavitev parlamentarizma · 30 vprašanj</p>
+<div class="bar"><i id="pb"></i></div>
+<div class="stat"><span id="st1"></span><span id="st2"></span></div>
+<div class="modes" id="modes"></div>
+<div class="grid" id="grid"></div>
+<div class="card" id="card"></div>
+</main>
+<script>
+const S=["1. sklop: Razsvetljenstvo, ameriška in francoska revolucija","2. sklop: Napoleon, dunajski kongres in politične ideologije","3. sklop: Meščanstvo, industrializacija in revolucije","4. sklop: Slovenci in narodno gibanje v 19. stoletju","5. sklop: Parlamentarizem, socialna vprašanja in konec 19. stoletja"];
+const sec=i=>i<7?0:i<13?1:i<18?2:i<25?3:4;
+const Q=[
+[`Kaj je razsvetljenstvo? Navedi njegove glavne ideje in pojasni prispevek Johna Locka, Montesquieuja in Jeana-Jacquesa Rousseauja k razvoju moderne države.`,
+`Gibanje razuma, svobode in človekovih pravic; Locke, Montesquieu, Rousseau.`,
+`Evropsko gibanje 17. in 18. stoletja, ki je poudarilo razum, svobodo, človekove pravice in versko toleranco ter kritiziralo absolutizem. Locke: naravne pravice in oblast s privolitvijo ljudi; Montesquieu: delitev oblasti; Rousseau: ljudska suverenost in družbena pogodba.`,
+`Razsvetljenstvo je bilo evropsko miselno, kulturno, filozofsko in družbeno gibanje 17. in 18. stoletja (vrhunec v Franciji), ki je v ospredje postavilo razum, znanost, svobodo izražanja, človekove pravice in versko toleranco ter kritiziralo absolutizem, privilegije in stanovske neenakosti. Locke (1632–1704): naravne pravice (življenje, svoboda, lastnina), oblast temelji na privolitvi ljudi. Montesquieu (1689–1755): delitev oblasti na zakonodajno, izvršilno in sodno. Rousseau (1712–1778): ljudska suverenost in družbena pogodba. Posledica: zahteva po ustavi, pravni enakosti in omejitvi samovoljne oblasti.`],
+[`Pojasni razliko med absolutizmom, ustavno monarhijo in parlamentarizmom. Zakaj ustavna monarhija ni nujno tudi parlamentarna?`,
+`Absolutizem: vladar odloča sam; ustavna monarhija: ustava omeji vladarja; parlamentarizem: vlada odgovorna parlamentu.`,
+`V absolutizmu ima odločilno oblast vladar, v ustavni ureditvi ustava določa pravila oblasti in pravice državljanov, parlament pa je predstavniško telo, ki sodeluje pri zakonodaji in nadzoru oblasti. Ustavna monarhija ni nujno parlamentarna, ker se odgovornost vlade parlamentu razvija postopoma.`,
+`Absolutizem: vladar osredotoča odločilno politično oblast. Ustavna monarhija: ustava določa pravila oblasti in pravice državljanov, vladar je omejen. Parlamentarizem: parlament kot predstavniško telo sodeluje pri zakonodaji in nadzoru oblasti, vlada je odgovorna parlamentu. Ustavna monarhija ni nujno tudi parlamentarna, ker ustava lahko obstaja, vlada pa še ni odgovorna parlamentu; ta odgovornost se razvija postopoma. Primer: v Veliki Britaniji se parlamentarno življenje krepi s postopnimi reformami.`],
+[`Kakšna je razlika med enakostjo pred zakonom in splošno volilno pravico? Zakaj številni liberalci v 19. stoletju niso zagovarjali volilne pravice za vse?`,
+`Enakost pred zakonom velja za vse, volilna pravica pa je bila omejena.`,
+`Enakost pred zakonom pomeni enake zakone za vse državljane ne glede na stan, splošna volilna pravica pa pravico voliti vseh polnoletnih državljanov. Liberalci so zagovarjali pravno enakost, a so menili, da morajo o državi odločati gospodarsko neodvisni in izobraženi.`,
+`Enakost pred zakonom: za vse državljane veljajo enaki zakoni ne glede na družbeni izvor ali stan. Splošna volilna pravica: vsi polnoletni državljani smejo voliti ne glede na premoženje, spol ali položaj. Enakost pred zakonom ≠ enakost političnih pravic: v 19. stoletju je veljal volilni cenzus (premoženjski, davčni), ženske praviloma niso volile. Premožnejši meščani so menili, da morajo o državi odločati predvsem gospodarsko neodvisni in izobraženi. Primer: francoska ustava 1791. Splošna volilna pravica se je uveljavljala postopoma zaradi demokratizacije in pritiskov delavskega in ženskega gibanja.`],
+[`Kateri so bili glavni vzroki ameriške revolucije? Pojasni pomen bostonske čajanke, deklaracije neodvisnosti (1776) in ameriške ustave (1787).`,
+`Davki brez predstavništva; čajanka (1773), deklaracija (1776), ustava (1787).`,
+`13 kolonij je nasprotovalo visokim davkom in britanski oblasti brez svojih predstavnikov v parlamentu. Čajanka je bila protest, deklaracija je razglasila neodvisnost ZDA, ustava iz 1787 pa je vzpostavila zvezno republiko z delitvijo oblasti.`,
+`Vzroki: 13 britanskih kolonij je nasprotovalo visokim davkom in britanski oblasti, saj niso imele predstavnikov v parlamentu (geslo »Ni obdavčitve brez predstavništva!«). 1773 bostonska čajanka: protest kolonistov (Sinovi svobode vržejo v morje 342 zabojev čaja). 1775 začetek vojne. 4. julij 1776 deklaracija neodvisnosti (avtor Jefferson) razglasi nastanek ZDA. 1783 pariški mir. 1787 ustava: zvezna republika z delitvijo oblasti na zakonodajno, izvršilno in sodno.`],
+[`Navedi glavne družbene, gospodarske in politične vzroke francoske revolucije leta 1789.`,
+`Neenakost stanov, finančna kriza in razsvetljenske ideje.`,
+`Družbeno: plemstvo in duhovščina sta imela privilegije, tretji stan pa je nosil davke. Gospodarsko: zadolženost države, visoke cene kruha in revščina. Politično: razsvetljenske zahteve po svobodi, enakosti in omejitvi oblasti Ludvika XVI.`,
+`Družbeni vzrok: neenakost, plemstvo in duhovščina sta uživala privilegije, tretji stan je nosil večino davčnih bremen. Gospodarski: finančna kriza, državna zadolženost, visoke cene kruha in revščina. Politični: razsvetljenske ideje so spodbujale zahteve po svobodi, enakosti, ljudski suverenosti in omejitvi absolutne oblasti kralja Ludvika XVI. Zgled je dala tudi ameriška revolucija.`],
+[`Opiši najpomembnejše dogodke francoske revolucije med letoma 1789 in 1799. Pojasni pomen zavzetja Bastilje, Deklaracije o pravicah človeka in državljana ter razglasitve republike.`,
+`1789 Bastilja in deklaracija, 1791 ustava, 1792 republika, 1793 teror, 1799 Napoleon.`,
+`1789: generalni stanovi, narodna skupščina, Bastilja, odprava privilegijev in deklaracija; 1791 ustavna monarhija; 1792 republika; 1793 usmrtitev kralja in teror; 1794 padec Robespierra; 1799 Napoleonov udar. Bastilja je simbol upora proti absolutizmu.`,
+`1789: sklic generalnih stanov, narodna skupščina, 14. julija napad na Bastiljo (simbolni začetek; srednjeveška trdnjava in zapor političnih zapornikov, kaže upor ljudstva proti Ludviku XVI.; danes francoski praznik), odprava fevdalnih privilegijev in Deklaracija o pravicah človeka in državljana (načela svobode in enakosti). 1791 ustava: ustavna monarhija. 1792 razglasitev republike. 1793 usmrtitev Ludvika XVI., jakobinska diktatura in teror. 1794 padec Robespierra. 1799 Napoleonov državni udar – konec revolucije.`],
+[`Kdo so bili jakobinci in Maximilien Robespierre? Kaj je bil revolucionarni teror in kakšna protislovja francoske revolucije je razkril?`,
+`Radikalna skupina pod Robespierrom; teror je pokazal protislovje med svobodo in nasiljem.`,
+`Jakobinci so radikalci, ki so zagovarjali republiko in večjo enakost; Robespierre je bil njihov voditelj (1793–1794). Teror so bile usmrtitve domnevnih nasprotnikov z giljotino; razkril je protislovje: v imenu svobode so omejevali svoboščine.`,
+`Jakobinci so bili radikalna politična skupina, ki je zagovarjala republiko, odpravo monarhije in večjo družbeno enakost; najpomembnejši voditelj je bil Maximilien Robespierre. 1793–1794 so imeli odločilno oblast in uvedli revolucionarni teror, ko so številne domnevne nasprotnike revolucije obsodili na smrt, pogosto z giljotino. Robespierre je bil 1794 usmrčen, kar je končalo jakobinsko prevlado. Protislovje: revolucionarji so zagovarjali svobodo in enakost, hkrati pa so v imenu obrambe revolucije izvajali politično nasilje in omejevali svoboščine.`],
+[`Kako je Napoleon Bonaparte prišel na oblast? Pojasni, kaj je bil konzulat, in navedi njegove najpomembnejše reforme.`,
+`1799 državni udar, prvi konzul; reforme: civilni zakonik, uprava, šolstvo.`,
+`Po uspehih kot general je 1799 z državnim udarom strmoglavil direktorij in postal prvi konzul; 1804 cesar. Konzulat je bil formalno republika, v resnici avtoritarna oblast. Reforme: civilni zakonik (1804), posodobitev uprave, šolstva in davkov.`,
+`Rojen na Korziki, se je med revolucijo izkazal kot general (Italija). 1799 z državnim udarom strmoglavi direktorij in postane prvi konzul; 1802 dosmrtni konzul; 1804 cesar. Konzulat (1799–1804): formalno republikanska, v resnici avtoritarna vladavina s tremi konzuli, a z odločilno močjo Napoleona; obstajali so ustava in predstavniški organi, a je nadzoroval odločanje. Reforme: civilni zakonik 1804 (enakost pred zakonom, zaščita zasebne lastnine, odprava stanovskih privilegijev), centralizirana uprava, šolstvo, davčni sistem. Hkrati cenzura in omejevanje opozicije.`],
+[`Kaj so bile Ilirske province (1809–1813)? Pojasni njihov pomen za slovensko ozemlje in razvoj slovenskega jezika.`,
+`Francoska oblast nad delom slovenskega ozemlja; reforme in večja vloga slovenščine.`,
+`Ilirske province so bile obdobje francoske oblasti na delu slovenskega ozemlja. Francozi so uvedli sodobnejše reforme, slovenščina pa je dobila večjo vlogo v šolstvu in javnem življenju.`,
+`Ilirske province (1809–1813) so bile del Napoleonovega vpliva, ki je zajemal del slovenskega ozemlja. Francozi so uvedli nekatere sodobnejše reforme, povečali so vlogo slovenščine v šolstvu in javnem življenju. Po Napoleonovem porazu je večino nekdanjih Ilirskih provinc na dunajskem kongresu spet pridobila Avstrija. Obdobje je pomembno za krepitev slovenske narodne zavesti in jezika.`],
+[`Zakaj je Napoleon izgubil oblast? Navedi ključne dogodke, ki so pripeljali do njegovega dokončnega poraza leta 1815.`,
+`Vojne, Rusija 1812, Leipzig 1813, Waterloo 1815.`,
+`Neprestane vojne so izčrpale Francijo in okrepile odpor držav; 1812 neuspešen pohod na Rusijo, 1813 poraz pri Leipzigu, 1814 izgnanstvo na Elbo, 1815 dokončni poraz pri Waterlooju.`,
+`Neprestane vojne so izčrpale Francijo in okrepile odpor evropskih držav. 1806 celinska zapora proti Veliki Britaniji; 1812 neuspešen pohod na Rusijo je močno oslabil vojsko; 1813 poraz v bitki pri Leipzigu; 1814 odstop in izgnanstvo na otok Elbo; 1815 vrnitev za sto dni in dokončni poraz pri Waterlooju, izgnanstvo na Sveto Heleno, kjer je 1821 umrl. Odpor proti francoski prevladi je krepil tudi narodno zavest.`],
+[`Kdaj je potekal dunajski kongres, katere države so imele glavno vlogo in katera tri temeljna načela so usmerjala njegove odločitve?`,
+`1814/1815; Avstrija, Rusija, Prusija, V. Britanija; legitimnost, ravnotežje sil, konservativizem.`,
+`Dunajski kongres je bil 1814/1815, glavne velesile so bile Avstrija (Metternich), Rusija, Prusija in Velika Britanija, pozneje Francija. Načela: legitimnost dinastij, ravnotežje sil in omejevanje revolucionarnih sprememb.`,
+`Potekal je 1814/1815 po Napoleonovem porazu. Ključni akterji: Avstrija (Metternich), Rusija, Prusija in Velika Britanija, pozneje je sodelovala Francija. Cilj: obnoviti stare monarhije in preprečiti nove revolucije. Načela: legitimnost (obnova zakonitih dinastij), ravnotežje sil (nobena država naj ne prevladuje) in konservativizem (nasprotovanje revolucionarnim, liberalnim in nacionalnim gibanjem). Avstrija je pridobila večino Ilirskih provinc. Posledica: Metternichova doba, a liberalizma in nacionalizma ni bilo mogoče ustaviti (1830, 1848).`],
+[`Kaj je bila Sveta aliansa, katere države so jo ustanovile in kakšno vlogo je imel pri ohranjanju konservativnega reda knez Metternich?`,
+`Zveza monarhov (1815) Rusije, Avstrije, Prusije; Metternich zagovornik zatiranja revolucij.`,
+`Sveta aliansa je bila zveza monarhov iz 1815 na pobudo carja Aleksandra I.; ustanovile so jo Rusija, Avstrija in Prusija. Cilj je bil ohraniti monarhijo in preprečiti revolucije; Metternich je bil glavni zagovornik konservativne politike.`,
+`Sveta aliansa (1815) je bila zveza evropskih monarhov na pobudo ruskega carja Aleksandra I.; ustanoviteljice Rusija, Avstrija in Prusija. Cilj: ohraniti monarhično ureditev in preprečevati revolucionarna, liberalna in nacionalna gibanja; načela: krščanske vrednote, legitimnost in solidarnost vladarjev. Avstrijski kancler Metternich je bil pomemben zagovornik konservativne politike in zatiranja revolucij. Bila je predvsem načelna zveza; pri dejanskem zatiranju revolucij je imelo vlogo širše sodelovanje velesil. Simbol konservativnega odpora, a ni ustavila revolucij 1830 in 1848.`],
+[`Primerjaj liberalizem, konservativizem in nacionalizem. Pojasni njihove temeljne ideje ter razlike med liberalnimi in narodnimi zahtevami v 19. stoletju.`,
+`Liberalizem: svoboda in ustava; konservativizem: tradicija; nacionalizem: pravica naroda.`,
+`Liberalizem poudarja svobodo posameznika, človekove pravice, ustavo in omejeno oblast; konservativizem tradicijo, monarhijo, vero in postopne spremembe; nacionalizem pripadnost narodu in njegovo pravico do samostojnosti. Liberalne zahteve sprašujejo »kako vladati«, narodne »kdo odloča«.`,
+`Liberalizem: svoboda posameznika, človekove pravice, enakost pred zakonom, ustava, omejena oblast in zaščita lastnine. Konservativizem: tradicija, monarhija, vera in postopne spremembe. Nacionalizem: pripadnost narodu in njegova pravica do samostojnosti, enotnosti in lastne države. Liberalne zahteve: ustava, svoboda govora in tiska, enakost pred zakonom, politične pravice; cilj ustavna država in parlamentarizem (KAKO naj se vlada). Narodne zahteve: samoodločba, priznanje jezika in kulture, združitev, avtonomija ali država; cilj narodna enakopravnost (KDO odloča). Obe gibanji sta nasprotovali redu po dunajskem kongresu.`],
+[`Kateri dejavniki so omogočili gospodarski in družbeni vzpon meščanstva v 19. stoletju? Katere politične in gospodarske spremembe je meščanstvo zahtevalo?`,
+`Lastnina, podjetništvo, trgovina, izobrazba; zahtevali so ustavo, pravno enakost, svobodo.`,
+`Meščanstvo je krepilo vpliv z lastnino, podjetništvom, trgovino in izobrazbo ter z industrializacijo. Zahtevalo je osebno svobodo, pravno enakost, zaščito zasebne lastnine, ustavo in državljanske svoboščine.`,
+`Vzpon meščanstva so omogočili lastnina, podjetništvo, trgovina, izobrazba in industrijski razvoj. Ideali: osebna svoboda, pravna enakost, zasebna lastnina, delo in napredek. Politično je z liberalizmom zahtevalo omejeno oblast, ustavo in državljanske svoboščine, gospodarsko zaščito lastnine in svobodno podjetništvo. Gospodarski vpliv pa še ni pomenil političnih pravic za vse. Industrijska družba je hkrati povečala socialne razlike in delavci so zahtevali zaščito.`],
+[`Kaj je industrijska revolucija, kje se je začela in katere tehnološke novosti so jo omogočile? Opiši njene gospodarske in družbene posledice.`,
+`Prehod s ročne na strojno proizvodnjo; začela v Veliki Britaniji; parni stroj, železnica.`,
+`Industrijska revolucija je prehod z ročne proizvodnje na stroje in tovarne; začela se je v 18. stoletju v Veliki Britaniji. Omogočila sta jo parni stroj in železnica; posledice: urbanizacija, množična proizvodnja, delavski razred in slabe delovne razmere.`,
+`Industrializacija se je začela v 18. stoletju v Veliki Britaniji, v 19. stoletju pa razširila po Evropi in svetu; ročno proizvodnjo so nadomestili stroji in tovarne. Ključne novosti: parni stroj, železnica, razvoj industrije (veriga: znanstveni in tehnični napredek → stroji → industrija → železnice → rast mest). Posledice: urbanizacija, razvoj prometa, množična proizvodnja, nastanek številčnega delavskega razreda, slabe delovne razmere in zato delavsko gibanje, krepitev meščanstva.`],
+[`Kaj je bila julijska revolucija leta 1830 v Franciji? Katere pomembne politične in narodne spremembe so se istega leta zgodile še v Belgiji in na Poljskem?`,
+`Upor v Franciji je zrušil Karla X.; Belgija se je osamosvojila; Poljska je vstala neuspešno.`,
+`Julija 1830 je revolucija v Franciji zrušila Karla X. in na oblast je prišel Ludvik Filip. Istega leta se je Belgija osamosvojila, na Poljskem pa je izbruhnil upor proti ruski oblasti, ki je bil zatrt.`,
+`1830 julijska revolucija v Franciji je zrušila Karla X.; na oblast je prišel Ludvik Filip. Istega leta belgijska revolucija in osamosvojitev Belgije. Na Poljskem je izbruhnil upor proti ruski oblasti, vendar je bil zatrt. Dogodki kažejo liberalne in narodne upore v več evropskih deželah proti redu dunajskega kongresa.`],
+[`Zakaj revolucije leta 1848 imenujemo »pomlad narodov«? Razloži njihove liberalne, narodne in socialne zahteve ter glavne posledice.`,
+`Revolucije po vsej Evropi z liberalnimi, narodnimi in socialnimi zahtevami.`,
+`Leta 1848 so po Evropi izbruhnile revolucije, ki so zahtevale ustave, politične pravice, svobodo tiska in večje pravice narodov. Zahteve so bile liberalne, narodne in socialne; večina revolucij je bila do 1849 zatrta, trajna pridobitev v habsburški monarhiji je bila odprava podložništva.`,
+`Ime »pomlad narodov« izhaja iz revolucij leta 1848 po vsej Evropi. Liberalne zahteve: ustava, parlament, politične svoboščine. Narodne: narodna enakopravnost, samoodločba, združevanje narodov. Socialne: odprava fevdalnih obveznosti, boljše življenjske in delovne razmere. Posledice: večina revolucij je bila do 1849 zatrta in monarhi so utrdili oblast, v habsburški monarhiji pa je bilo odpravljeno podložništvo; liberalne in nacionalne ideje so se širile, revolucije so oslabile konservativni red iz 1815 in prispevale k parlamentarizmu ter združitvi Italije in Nemčije.`],
+[`Pojasni, kako sta se v 19. stoletju združili Italija in Nemčija. Navedi ključne osebnosti in letnice nastanka obeh držav.`,
+`Italija 1861 (Cavour, Garibaldi), Nemčija 1871 (Bismarck).`,
+`Italija se je združila v Risorgimentu: Kraljevina Italija 1861, Rim priključen 1870 (Garibaldi, Cavour, Viktor Emanuel II.). Nemčijo je združila Prusija pod Bismarckom; po zmagi nad Francijo je bilo 1871 razglašeno Nemško cesarstvo.`,
+`Pod vplivom nacionalizma (želja po združitvi narodov). Italija je bila razdeljena na več držav; v procesu Risorgimento se je postopoma združila, Kraljevina Italija je nastala 1861, Rim je bil priključen 1870; ključni so Giuseppe Garibaldi, Camillo Cavour in Viktor Emanuel II. Nemčija se je združila pod vodstvom Prusije in Otta von Bismarcka; po zmagi nad Francijo je bilo 1871 razglašeno Nemško cesarstvo.`],
+[`Kaj je bilo slovensko narodno prebujenje? Pojasni pomen slovenskega jezika, književnosti in časopisov ter vlogo Franceta Prešerna, Matije Čopa in Janeza Bleiweisa.`,
+`Krepitev narodne zavesti prek jezika, književnosti in časopisov (Prešeren, Čop, Bleiweis).`,
+`V prvi polovici 19. stoletja se je krepila slovenska narodna zavest, pri čemer so imeli vlogo jezik, književnost, časopisi in izobraženci. Prešeren, Čop in Kopitar so oblikovali književnost, Bleiweis pa je urejal Kmetijske in rokodelske novice (1843).`,
+`V prvi polovici 19. stoletja se je krepila slovenska narodna zavest; pomembni so bili jezik, književnost, časopisi in izobraženci. Osebnosti: France Prešeren, Matija Čop, Jernej Kopitar in Janez Bleiweis. Mejnik: Kmetijske in rokodelske novice (od 1843, izhajale do 1902), ki jih je do smrti 1881 urejal Bleiweis; najprej v pomoč kmetom in obrtnikom, kmalu tudi leposlovje, politika, kultura in dopisi. Novice so širile narodno zavest med ljudmi.`],
+[`Kaj je bil program Zedinjena Slovenija iz leta 1848? Navedi njegove glavne zahteve in pomembne predstavnike. Ali so Slovenci zahtevali popolnoma samostojno državo?`,
+`Zahteva po združitvi slovenskih dežel v monarhiji; ne samostojne države.`,
+`Zedinjena Slovenija (1848) je prvi celovit narodni politični program: združitev slovenskega ozemlja v eno upravno enoto in enakopravnost slovenščine v šolah in uradih, znotraj habsburške monarhije. Predstavniki: Matija Majar Ziljski, Peter Kozler, Janez Bleiweis. Samostojne države niso zahtevali.`,
+`Program Zedinjena Slovenija iz 1848 je bil prvi celovit politični narodni program Slovencev. Zahteve: združitev slovenskega ozemlja v eno upravno enoto znotraj habsburške monarhije, enakopravnost slovenskega jezika v šolah in uradih. Predstavniki: Matija Majar Ziljski, Peter Kozler, Janez Bleiweis. Slovenci niso zahtevali popolnoma neodvisne države, temveč združitev v okviru monarhije. Program ni bil uresničen, a je postal temelj slovenskega narodnega gibanja.`],
+[`Kaj je pomenila odprava podložništva oziroma zemljiška odveza leta 1848? Kako se je spremenil pravni in gospodarski položaj slovenskih kmetov?`,
+`Konec podložništva; kmetje osebno svobodni, a obremenjeni z odškodninami.`,
+`Zemljiška odveza je pomenila konec podložništva in fevdalnih obveznosti. Kmetje so postali osebno svobodni, vendar so jih bremenile odškodnine, dolgovi in davki.`,
+`Leta 1848 je bilo odpravljeno podložništvo; zemljiška odveza je pomenila konec fevdalnih obveznosti in je bila trajna pridobitev revolucije v habsburški monarhiji. Pravno so kmetje postali osebno svobodni. Gospodarsko pa so jih bremenile odškodnine, dolgovi in davki; težave z majhnimi in razdrobljenimi kmetijami, agrarna kriza in zadolževanje so kasneje vodili tudi v izseljevanje.`],
+[`Kaj je bil Bachov neoabsolutizem (1851–1859)? Pojasni vlogo cesarja Franca Jožefa I. in notranjega ministra Alexandra Bacha.`,
+`Obdobje centralizacije in omejevanja svoboščin po 1848 pod cesarjem in ministrom Bachom.`,
+`Bachov neoabsolutizem (1851–1859) je obdobje centralizacije oblasti in omejevanja političnih svoboščin po revoluciji 1848. Cesar Franc Jožef I. je bil vladar, notranji minister Alexander Bach pa je obdobju dal ime.`,
+`Neoabsolutizem (1851–1859) je bilo obdobje po revoluciji 1848, ko so oblasti ponovno centralizirale oblast in omejile politične svoboščine. Franc Jožef I. je bil cesar, Alexander Bach, notranji minister, pa je obdobju dal ime. Oba sta povezana s centralizacijo oblasti in omejevanjem svoboščin. Zedinjena Slovenija ni bila uresničena, narodno gibanje pa se je po 1848 nadaljevalo.`],
+[`Primerjaj čitalniško in taborsko gibanje na Slovenskem. Kakšen je bil njun namen, kdo je sodeloval in kdaj ter kje je potekal prvi slovenski tabor?`,
+`Čitalnice: kultura, izobraženci; tabori: množična politična zborovanja; prvi 1868 v Ljutomeru.`,
+`Čitalnice so bile kulturna in narodna društva (branje, petje, gledališče) predvsem v mestih za izobražence in meščane, tabori pa množična politična zborovanja na prostem, kjer so sodelovali tudi kmetje. Prvi tabor je bil 1868 v Ljutomeru.`,
+`Čitalnice: kulturna in narodna društva v mestih in trgih (Trst, Maribor, Ljubljana), kjer so izobraženci, učitelji, uradniki, duhovniki in meščani (tudi ženske) brali časopise, prirejali predavanja, petje, gledališče in besede ter krepili jezik in narodno zavest. Tabori (1868–1871): množična politična zborovanja na prostem, kjer so sodelovali kmetje, obrtniki, meščani, učitelji, duhovniki; zahtevali so narodno in jezikovno enakopravnost ter Zedinjeno Slovenijo. Prvi: 1868 v Ljutomeru; največji: 17. 5. 1869 v Vižmarjah (okoli 30.000 ljudi). Tabori so gibanje razširili med širše prebivalstvo.`],
+[`Kakšne so bile razlike med staroslovenci in mladoslovenci? Navedi njihove pomembne predstavnike, časopise in politična stališča.`,
+`Staroslovenci: konservativni (Bleiweis); mladoslovenci: liberalni, odločnejši.`,
+`Staroslovenci so bili konservativni in previdni, za postopno pridobivanje pravic (Bleiweis, Novice). Mladoslovenci so bili mlajši, bolj liberalni in odločni (Levstik, Jurčič, Vošnjak, Slovenski narod, geslo »Vse za narod, omiko in svobodo«).`,
+`Staroslovenci: bolj konservativni in previdni, za postopno pridobivanje pravic in tesnejše sodelovanje s katoliško cerkvijo; najpomembnejši Janez Bleiweis; časopis Kmetijske in rokodelske novice. Mladoslovenci: mlajši, bolj liberalni in odločni, zavzemali so se za slovenske narodne in politične pravice; geslo »Vse za narod, omiko in svobodo«; predstavniki Fran Levstik, Josip Jurčič, Josip Vošnjak; časopis Slovenski narod.`],
+[`Kaj je pomenila ustanovitev Avstro-Ogrske leta 1867? Pojasni dualistično ureditev države in položaj Slovencev v njej.`,
+`Dualistična država z avstrijskim in ogrskim delom; Slovenci večinoma v avstrijskem.`,
+`Leta 1867 je po težavah habsburške monarhije nastala Avstro-Ogrska, razdeljena na avstrijski in ogrski del s skupnim vladarjem. Večina Slovencev je živela v avstrijskem delu in se je še naprej borila za večjo politično, kulturno in jezikovno enakopravnost.`,
+`Leta 1867 je po političnih in vojaških težavah habsburške monarhije nastala Avstro-Ogrska. Dualistična ureditev: država razdeljena na avstrijski in ogrski del s skupnim vladarjem. Večina Slovencev je živela v avstrijskem delu monarhije; še naprej so si prizadevali za večjo politično, kulturno in jezikovno enakopravnost (tabori 1868–1871).`],
+[`Kako se je v 19. stoletju razvijala volilna pravica? Pojasni premoženjski oziroma davčni cenzus in kurijalni volilni sistem. Zakaj takšna volilna ureditev ni zagotavljala politične enakosti?`,
+`Od cenzusa in kurij do splošne moške pravice (1907); neenaka teža glasov.`,
+`Volilna pravica večinoma ni bila splošna: premoženjski ali davčni cenzus (volijo premožnejši moški) in kurijalni sistem (skupine z neenako težo). Britanske reforme (1832, 1867, 1884) so jo širile, v avstrijskem delu splošna moška pravica šele 1907. Tak sistem ni dajal enakosti, ker je vpliv določalo premoženje, ne »en človek – en glas«.`,
+`V 19. stoletju volilna pravica večinoma ni bila splošna. Cenzus: volijo predvsem premožnejši moški (premoženjski ali davčni). Kurijalni sistem: volivci razdeljeni v kurije glede na premoženje, davke in družbeni položaj (veleposestniki, zbornice, mesta, podeželske občine) z neenako politično težo. Britanske reforme 1832, 1867, 1884 so postopoma širile moško volilno pravico; v avstrijskem delu monarhije splošna in enaka moška 1907. Neenakost: vpliv je določalo premoženje in položaj, ne načelo en človek – en glas; ženske praviloma niso volile.`],
+[`Kako sta industrializacija in gradnja Južne železnice vplivali na gospodarski in družbeni razvoj slovenskega ozemlja? Pojasni tudi vzroke agrarne krize in izseljevanja ob koncu 19. stoletja.`,
+`Železnica in industrija sta spreminjali agrarno družbo; agrarna kriza je gnala izseljevanje.`,
+`Južna železnica (Ljubljana 1849, Trst 1857) je pospešila trgovino in industrijo (Zasavje, Jesenice, Ljubljana, Maribor, Trst), a razvoj je bil počasen. Padec cen pridelkov, majhne kmetije in dolgovi so vodili v izseljevanje, zlasti v ZDA.`,
+`1849 železnica doseže Ljubljano, 1857 Trst; pospeši trgovino, industrijo in povezovanje dežel. Razvijejo se premogovništvo, železarstvo, tekstilna in živilska industrija ter banke, hranilnice in zadružništvo; industrializacija je počasnejša kot drugje, večina živi od kmetijstva. Nastajajo delavci, rast mest in razlike. Agrarna kriza: padec cen pridelkov zaradi tuje konkurence in povezovanja trgov, majhne razdrobljene kmetije, zadolževanje in propadanje kmetij. Izseljevanje: iskanje dela in boljšega življenja, zlasti v ZDA, ter preseljevanje v industrijska mesta.`],
+[`Kateri trije glavni politični tabori so se oblikovali na Slovenskem konec 19. stoletja? Navedi njihove temeljne značilnosti in pojasni vlogo Janeza Evangelista Kreka.`,
+`Katoliški, liberalni in socialdemokratski tabor; Krek vodil krščanskosocialno gibanje.`,
+`Katoliški tabor (Katoliška narodna stranka), liberalni (Narodna stranka) in socialdemokratski (JSDS 1896). Janez Evangelist Krek je bil duhovnik v katoliškem taboru, ki je razvijal krščanskosocialno gibanje in zadruge za kmete in delavce.`,
+`Katoliški tabor: Katoliško politično društvo (1890), od 1895 Katoliška narodna stranka; krščanska načela in socialno vprašanje. Liberalni: Slovensko društvo (1891), od 1894 Narodna stranka; liberalizem, meščanstvo, gospodarski razvoj. Socialdemokratski: JSDS (1896); pravice delavcev in socialne reforme. Razlikujejo se po odnosu do vere, gospodarstva, socialnega vprašanja in reform. Krek (1865–1917): duhovnik, politik, krščanski socialist v katoliškem taboru (ni bil socialdemokrat); spodbujal zadruge, posojilnice in delavska društva, opiral se je na okrožnico Rerum novarum (1891).`],
+[`Zakaj se je v 19. stoletju razvil socializem? Pojasni njegove glavne ideje, vlogo Karla Marxa in Friedricha Engelsa ter pomen ustanovitve Jugoslovanske socialdemokratske stranke leta 1896.`,
+`Odgovor na izkoriščanje delavcev; Marx in Engels; JSDS 1896.`,
+`Socializem je nastal kot odgovor na socialne probleme industrializacije, kritiziral je kapitalizem in zahteval pravice delavcev ter manjše neenakosti. Marx in Engels sta 1848 objavila Komunistični manifest; JSDS (1896) je zastopala delavce na Slovenskem.`,
+`Razvil se je kot odgovor na industrializacijo, revščino in izkoriščanje delavcev. Ideje: socialna enakost, delavske pravice (pravične plače, krajši delovni čas), kritika kapitalizma, družbena lastnina proizvodnih sredstev (smeri se razlikujejo), solidarnost. Marx in Engels sta 1848 objavila Komunistični manifest: zgodovino zaznamujejo razredni spopadi, v industrijski družbi med buržoazijo (lastniki) in proletariatom (delavci). Na Slovenskem je bila 1896 ustanovljena JSDS, ki je zastopala pravice delavcev in socialne reforme.`],
+[`Pojasni razliko med imperializmom in kolonializmom. Navedi glavne vzroke evropskega širjenja v Afriko in Azijo ter posledice tekmovanja med velesilami.`,
+`Imperializem je širjenje moči, kolonializem osvajanje in upravljanje kolonij.`,
+`Imperializem je politika širjenja moči in vpliva nad drugimi ozemlji (politično, gospodarsko, vojaško), kolonializem pa neposredna oblast nad kolonijami. Vzroki: surovine, trgi, ozemlja, moč; tekmovanje velesil je povečevalo napetosti.`,
+`Imperializem: širjenje moči in vpliva države nad drugimi ozemlji in narodi, ni nujno z neposredno zasedbo (Velika Britanija na Kitajskem). Kolonializem: osvojitev in neposredno obvladovanje ozemlja (kolonije) s tujo upravo, izkoriščanjem in naseljevanjem; primer Indija. Kolonializem je način izvajanja imperializma. V drugi polovici 19. stoletja (novi imperializem) so velesile (Velika Britanija, Francija, Nemčija) zaradi surovin, trgov, prestiža in strateških interesov osvajale Afriko in dele Azije. Posledica: tekmovanje je povzročalo vse več napetosti in rivalstva velesil.`]
+];
+const Tr=[
+[`Kdo je zagovarjal delitev oblasti na zakonodajno, izvršilno in sodno?`,`Montesquieu`,`Rousseau`,`Locke`],
+[`Ljudska suverenost in družbena pogodba sta ideji:`,`Jeana-Jacquesa Rousseauja`,`Johna Locka`,`Montesquieuja`],
+[`Geslo ameriških kolonistov je bilo:`,`»Ni obdavčitve brez predstavništva!«`,`»Svoboda, enakost, bratstvo!«`,`»Vse za narod, omiko in svobodo!«`],
+[`Deklaracija neodvisnosti ZDA je bila razglašena:`,`4. julija 1776`,`16. decembra 1773`,`leta 1787`],
+[`Simbolni začetek francoske revolucije je:`,`napad na Bastiljo 14. julija 1789`,`usmrtitev Ludvika XVI.`,`razglasitev republike`],
+[`Najpomembnejši voditelj jakobincev je bil:`,`Maximilien Robespierre`,`Napoleon Bonaparte`,`Klemens Metternich`],
+[`Napoleon je bil dokončno poražen:`,`pri Waterlooju leta 1815`,`pri Leipzigu leta 1813`,`v Rusiji leta 1812`],
+[`Ilirske province so obstajale:`,`1809–1813`,`1799–1804`,`1851–1859`],
+[`Načela dunajskega kongresa so bila:`,`legitimnost, ravnotežje sil, konservativizem`,`svoboda, enakost, bratstvo`,`razum, znanost, toleranca`],
+[`Sveto alianso so ustanovile:`,`Rusija, Avstrija in Prusija`,`Francija, Velika Britanija in Italija`,`ZDA, Rusija in Velika Britanija`],
+[`Na vprašanje »Kdo naj ima pravico odločati o svoji politični usodi?« odgovarja:`,`nacionalizem`,`liberalizem`,`konservativizem`],
+[`Kraljevina Italija je nastala leta:`,`1861`,`1871`,`1848`],
+[`Nemško cesarstvo je bilo razglašeno leta:`,`1871`,`1861`,`1815`],
+[`Prvi slovenski tabor je bil:`,`1868 v Ljutomeru`,`1869 v Vižmarjah`,`1848 v Ljubljani`],
+[`Kmetijske in rokodelske novice je urejal:`,`Janez Bleiweis`,`Fran Levstik`,`France Prešeren`],
+[`Mladoslovenski časopis je bil:`,`Slovenski narod`,`Kmetijske in rokodelske novice`,`Rerum novarum`],
+[`Podložništvo je bilo v habsburški monarhiji odpravljeno leta:`,`1848`,`1867`,`1907`],
+[`Splošna in enaka moška volilna pravica za državni zbor v avstrijskem delu monarhije je bila uvedena:`,`1907`,`1867`,`1832`],
+[`Jugoslovanska socialdemokratska stranka je bila ustanovljena:`,`1896`,`1890`,`1848`],
+[`Janez Evangelist Krek je pripadal:`,`katoliškemu taboru`,`liberalnemu taboru`,`socialdemokratskemu taboru`],
+[`Neposredno obvladovanje tujega ozemlja z uvedbo kolonij imenujemo:`,`kolonializem`,`imperializem`,`konservativizem`]
+];
+const T=Tr.map((r,i)=>{const o=[r[2],r[3]];o.splice(i%3,0,r[1]);return [r[0],o,i%3]});
+const modes=[['all','Vsa vprašanja'],['0','1. sklop'],['1','2. sklop'],['2','3. sklop'],['3','4. sklop'],['4','5. sklop'],['rep','Za ponovitev'],['rnd','Test: 10 naključnih'],['teo','Kviz teorije']];
+let st={},list=[...Q.keys()],pos=0,mode='all',shown=false,drafts={},lv=1,tq=[],tp=0,ts=0,ta=null;
+try{st=JSON.parse(localStorage.getItem('zgo_st')||'{}')}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem('zgo_st',JSON.stringify(st))}catch(e){}};
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+function setMode(m){mode=m;pos=0;shown=false;
+ if(m==='teo'){tq=shuf(T.keys());tp=0;ts=0;ta=null}
+ else if(m==='all')list=[...Q.keys()];
+ else if(m==='rep')list=[...Q.keys()].filter(i=>st[i]===0);
+ else if(m==='rnd')list=shuf(Q.keys()).slice(0,10);
+ else list=[...Q.keys()].filter(i=>sec(i)==+m);
+ render()}
+function head(){
+ $('modes').innerHTML=modes.map(([k,l])=>`<button class="${k===mode?'on':''}" onclick="setMode('${k}')">${l}</button>`).join('');
+ const known=Object.values(st).filter(v=>v===1).length,rep=Object.values(st).filter(v=>v===0).length;
+ $('pb').style.width=(known/30*100)+'%';
+ $('st1').textContent=`Znam: ${known}/30`;$('st2').textContent=`Za ponovitev: ${rep}`}
+function render(){
+ head();const c=$('card');
+ if(mode==='teo'){$('grid').innerHTML='';
+  if(tp>=tq.length){c.innerHTML=`<div class="res"><p>Rezultat kviza</p><b>${ts} / ${tq.length}</b><p>${ts>=tq.length*0.8?'Odlično!':'Poskusi znova in preglej kartice.'}</p><button class="on" onclick="setMode('teo')">Znova</button></div>`;return}
+  const t=T[tq[tp]];
+  c.innerHTML=`<div class="sec">Kviz teorije · ${tp+1}/${tq.length}</div><p class="q">${t[0]}</p>`+t[1].map((o,i)=>`<div class="row" style="margin-top:8px"><button class="${ta!==null&&i===t[2]?'good':ta===i?'bad':''}" ${ta!==null?'disabled':''} onclick="pickT(${i})">${o}</button></div>`).join('')+(ta!==null?`<div class="row"><button class="on" onclick="tp++;ta=null;render()">${tp+1<tq.length?'Naprej →':'Rezultat'}</button></div>`:'');return}
+ const cur=list[pos];
+ $('grid').innerHTML=[...Q.keys()].map(i=>`<button class="${st[i]===1?'k':st[i]===0?'r':''} ${i===cur?'cur':''}" onclick="go(${i})">${i+1}</button>`).join('');
+ if(!list.length){c.innerHTML='<p>Tu ni vprašanj. Označi nekaj vprašanj z »Ponovi«, da se pojavijo v tem načinu.</p>';return}
+ if(pos>=list.length){const k=list.filter(i=>st[i]===1).length;
+  c.innerHTML=`<div class="res"><p>Rezultat te serije</p><b>${k} / ${list.length}</b><p>${k===list.length?'Odlično, vse znaš!':'Poskusi še enkrat z gumbom »Za ponovitev«.'}</p><button class="on" onclick="setMode(mode)">Začni znova</button></div>`;return}
+ const q=Q[cur];
+ c.innerHTML=`<div class="sec">${S[sec(cur)]} · ${cur+1}. vprašanje (${pos+1}/${list.length})</div>
+ <p class="q">${q[0]}</p>
+ <textarea id="ta" placeholder="Najprej poskusi odgovoriti s svojimi besedami …">${drafts[cur]||''}</textarea>
+ <div class="row"><button onclick="reveal()" class="${shown?'hide':'on'}">Pokaži model odgovora</button></div>
+ <div class="${shown?'':'hide'}">
+ <div class="row" style="margin-top:12px">${['Kratek','Običajen','Podroben'].map((l,i)=>`<button class="${lv===i?'on':''}" onclick="lv=${i};render()">${l}</button>`).join('')}</div>
+ <div class="ans">${q[lv+1]}</div>
+ <div class="row"><button class="bad" onclick="rate(${cur},0)">Ponovi</button><button class="good" onclick="rate(${cur},1)">Znam</button></div></div>
+ <div class="row"><button onclick="mv(-1)">← Nazaj</button><button onclick="mv(1)">Naprej →</button></div>`}
+function pickT(i){if(ta!==null)return;ta=i;if(i===T[tq[tp]][2])ts++;render()}
+function reveal(){const t=$('ta');if(t)drafts[list[pos]]=t.value;shown=true;render()}
+function rate(i,v){st[i]=v;save();pos++;shown=false;render();window.scrollTo({top:0,behavior:'smooth'})}
+function mv(d){const t=$('ta');if(t)drafts[list[pos]]=t.value;pos=Math.max(0,Math.min(list.length,pos+d));shown=false;render()}
+function go(i){if(mode==='teo')mode='all';let p=list.indexOf(i);if(p<0){mode='all';list=[...Q.keys()];p=i}pos=p;shown=false;render();window.scrollTo({top:0,behavior:'smooth'})}
+render();
+</script></body></html>
